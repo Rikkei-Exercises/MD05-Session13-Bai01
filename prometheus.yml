@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'backend'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['host.docker.internal:8080']
+      # Hoặc thay bằng IP thật của máy chủ Host / VPS (ví dụ: '192.168.1.10:8080' hoặc '172.17.0.1:8080')
